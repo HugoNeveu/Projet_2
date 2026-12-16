@@ -2,16 +2,17 @@
 #include <Arduino.h>
 
 //**********************************************************
-// Boutons.h : mes boutons (port C), le bouton de l'encodeur (PG5) et l'encodeur.
-// Je partage les appuis avec les autres fichiers grâce à extern.
-// Modif: (5 décembre): nouveau fichier
+// Boutons.h : boutons du port C, bouton de l'encodeur (PG5) et encodeur rotatif.
+// Les variables d'appui sont partagées avec les autres fichiers grâce à extern.
+// Les fonctions sont définies dans Boutons.cpp.
 //**********************************************************
 
-#define ENC_CHA_ARD 3//Pin de l'encodeur channel A Arduino
-#define ENC_CHA PE5   // pin de l'encodeur channel A
-#define ENC_CHB_ARD 5 // pin de l'encodeur channel B Arduino
-#define ENC_CHB PE3   // pin de l'encodeur channel B
+#define ENC_CHA_ARD 3 // broche Arduino du channel A de l'encodeur
+#define ENC_CHA PE5   // bit du channel A de l'encodeur (port E)
+#define ENC_CHB_ARD 5 // broche Arduino du channel B de l'encodeur
+#define ENC_CHB PE3   // bit du channel B de l'encodeur (port E)
 
+// Bits des boutons sur le port C, et du bouton de l'encodeur sur le port G
 #define bH PC2
 #define bBAS PC7
 #define bG PC1
@@ -23,9 +24,9 @@
 
 #define TEMPS_LECTURE_BOUTONS 20   // ms entre deux lectures des boutons (anti-rebond)
 
-extern volatile long encoderVal;
+extern volatile long encoderVal;   // compte de l'encodeur, modifié par l'interruption
 
-//Variable vraie seulement pendant la loop() où le bouton vient d'être appuyé
+// Vraies seulement pendant la loop() où le bouton vient d'être appuyé (front)
 extern bool appuiHaut, appuiBas, appuiGauche, appuiDroite;
 extern bool appuiA, appuiB, appuiC, appuiEnc;
 

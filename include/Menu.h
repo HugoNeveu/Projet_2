@@ -3,15 +3,16 @@
 #include <Etats.h>
 
 //**********************************************************
-// Menu.h : les écrans de mon menu (début, niveau, couleur)
-// Modif: (5 décembre): nouveau fichier
+// Menu.h : écrans du menu (début, menu principal, niveau, couleur).
+// Les fonctions sont définies dans Menu.cpp.
 //**********************************************************
 
-#define PIN_POTENTIOMETRE A6 // potentiomètre (vitesse de la voiture)
+#define PIN_POTENTIOMETRE A6 // potentiomètre (réglage de la couleur de 0 à 255)
 
-extern int choixDuNiveau;                 // le niveau que j'ai choisi (le jeu s'en sert)
-extern int CouleurR, CouleurG, CouleurB;  // la couleur que j'ai choisie pour la voiture
+extern int choixDuNiveau;                 // niveau choisi (utilisé par le jeu)
+extern int CouleurR, CouleurG, CouleurB;  // couleur choisie pour la voiture
 
+void couleurVoitureMenu();
 void etatdebut();
 void etatmenu();
 void etatchoixNiveau();
